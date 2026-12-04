@@ -1,0 +1,26 @@
+Uwais Telur POS & UMKM ERP — End-User Binary Distribution License
+Copyright (c) 2025-2026 Muhammad Naufal Arif / Toko Uwais Telur. All Rights Reserved.
+
+1. Grant of Use
+Official release installers and update bundles published in this repository
+("Software") are provided free of charge for installation and operational use
+by authorized store operators of Toko Uwais Telur.
+
+2. Restrictions
+Except as expressly permitted by the underlying source code license in the
+main repository, you may not:
+- Repackage, alter, or redistribute the official signed installers (.exe/.msi)
+  or update manifests under false pretenses;
+- Sell, sublicense, or commercially distribute the compiled binaries as a
+  standalone product without prior written permission from the Author.
+
+3. Digital Signatures & Integrity
+Official releases are cryptographically signed. Do not bypass signature
+verification or install modified binaries.
+
+4. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
+USE OF THE SOFTWARE.
