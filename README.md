@@ -13,3 +13,13 @@ Subsequent updates are delivered automatically inside the desktop application (*
 
 ## License
 Distributed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Pusat unduhan
+
+Landing page: https://naufallariff.github.io/uwais-telur-releases/
+
+Source halaman ada di `site/`. GitHub Actions menerbitkan folder itu ke GitHub Pages setelah push ke main. Installer tetap di GitHub Releases, bukan di Git. Halaman membaca API rilis publik (30 per halaman), mengecualikan draft/prerelease, dan menyediakan tautan langsung GitHub bila API gagal atau mencapai rate limit. Catatan rilis ditampilkan sebagai teks aman; format Markdown lengkap dapat dibaca di detail GitHub.
+
+Publikasikan versi dan catatan pembaruan melalui GitHub Releases agar halaman otomatis mengikuti. Jangan unggah memori internal, database, kredensial, atau ringkasan pengembangan privat ke repo publik ini.
+
+Pemeriksaan lokal: `node --test tests/releases.test.mjs` dan `node --check site/app.mjs`. Tidak membutuhkan instalasi dependency. Rollback halaman: revert commit halaman dan push main; installer/updater tetap dikelola lewat Releases.
