@@ -1,29 +1,63 @@
-# UI Showcase — Uwais Telur v1.x (`Express.js + EJS + NiceAdmin`)
+# UI Showcase — Uwais Telur `v1.1.0` (`Express.js + EJS + NiceAdmin`)
 
-Dokumentasi antarmuka pengguna (*User Interface*) untuk versi web awal **Uwais Telur (`uwais-telur-old`)** yang dibangun menggunakan template **NiceAdmin (Bootstrap 5)**, **EJS Server-Side Rendering**, **Select2**, dan **jQuery AJAX**.
+User interface documentation for the initial web version of **Uwais Telur (`uwais-telur-old-pos`)**, built with the **NiceAdmin (Bootstrap 5)** template, **EJS Server-Side Rendering**, **Select2**, and **jQuery AJAX**.
 
-> **Status Pengambilan Screenshot:** Seluruh 10 screenshot UI pada viewport wide (`1920x1080`) telah diambil ulang menggunakan database demo sintetis (`http://localhost:3100`, nomor telepon dummy `0812111111xx`, kredit `fyuraa`, serta perbaikan sidebar & overflow kanan) dan tersimpan di [`screenshots/`](screenshots/).
+> **Screenshot Capture Notes:** All 10 UI screenshots were captured at widescreen desktop resolution (`1920 x 1080`) using a synthetic demo database and are stored in [`screenshots/`](screenshots/).
 
 ---
 
-## Ringkasan Alur & Modul UI
+## Module & Route Summary
 
-| # | Modul / Rute | File View EJS | Fitur UI Utama | Target Screenshot |
+| # | Module / Route | EJS View File | Key UI Features | Screenshot |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Login Admin** (`/login`) | `frontend/views/auth/login.ejs` | Form autentikasi berbasis sesi (`express-session`), validasi Bootstrap (`needs-validation`), alert error flash message. | `screenshots/01-login.png` |
-| 2 | **Data Penjualan** (`/`) | `frontend/views/sales/index.ejs` & `_table.ejs` | Pencarian real-time AJAX, dropdown limit (`5`/`10`/`20`/`50`), tombol Export Excel, modal pilih pelanggan (Select2) + quick-add pelanggan, badge status (`Lunas` / `Belum Lunas`), pagination. | `screenshots/02-sales-index.png` |
-| 3 | **Detail Penjualan** (`/details/:id`) | `frontend/views/sales/details.ejs` | Info pelanggan, tabel order dinamis (tambah/ubah/hapus baris item + auto-kalkulasi subtotal), modal riwayat & input pembayaran cicilan, tombol Preview & Cetak Nota. | `screenshots/03-sales-detail.png` |
-| 4 | **Preview Nota PDF** (`/nota-preview/:id`) | Generated via `PDFKit` | Pratinjau faktur A4 portrait lengkap dengan logo Toko Uwais Telur, detail pelanggan, rincian item, total tagihan, rekening transfer, dan kolom tanda tangan. | `screenshots/04-sales-receipt-pdf.png` |
-| 5 | **Data Pembelian** (`/purchases`) | `frontend/views/purchases/index.ejs` & `_table.ejs` | Daftar PO ke supplier dengan pencarian & paginasi AJAX, export Excel pembelian, modal pilih/tambah supplier. | `screenshots/05-purchases-index.png` |
-| 6 | **Detail Pembelian** (`/purchases/details/:id`) | `frontend/views/purchases/details.ejs` | Informasi supplier, tabel item pembelian (otomatis menambah stok barang), pencatatan pembayaran ke supplier, dan preview faktur pembelian. | `screenshots/06-purchases-detail.png` |
-| 7 | **Data Stok Barang** (`/items`) | `frontend/views/items/index.ejs`, `_table.ejs`, `details.ejs` | Tabel inventori telur (kode, jenis, supplier, stok, harga beli, harga jual, satuan), modal tambah barang, halaman detail edit & hapus stok. | `screenshots/07-items-index.png` |
-| 8 | **Data Pelanggan** (`/customers`) | `frontend/views/customers/index.ejs`, `_table.ejs`, `details.ejs` | Direktori pelanggan grosir/ritel, pencarian & pagination AJAX, modal tambah pelanggan dengan validasi pola nomor HP. | `screenshots/08-customers-index.png` |
-| 9 | **Data Supplier** (`/suppliers`) | `frontend/views/suppliers/index.ejs`, `_table.ejs`, `details.ejs` | Direktori pemasok/peternakan telur dengan CRUD lengkap dan pencarian terpaginasi. | `screenshots/09-suppliers-index.png` |
-| 10 | **Data Admin** (`/admins`) | `frontend/views/admins/index.ejs`, `_table.ejs`, `details.ejs` | Manajemen akun kasir/admin dengan proteksi Superadmin (`A00000001`) dan modal konfirmasi password admin aktif untuk setiap perubahan sensitif. | `screenshots/10-admins-index.png` |
+| 1 | **Admin Login** (`/login`) | `frontend/views/auth/login.ejs` | Session-based authentication (`express-session`), Bootstrap validation (`needs-validation`), flash error alerts. | [`screenshots/01-login.png`](screenshots/01-login.png) |
+| 2 | **Sales List** (`/`) | `frontend/views/sales/index.ejs` & `_table.ejs` | Real-time AJAX search, page size selector (`5`/`10`/`20`/`50`), Excel export button, customer picker modal (Select2) + quick-add customer, status badges (`Lunas` / `Belum Lunas`), pagination. | [`screenshots/02-sales-index.png`](screenshots/02-sales-index.png) |
+| 3 | **Sales Detail** (`/details/:id`) | `frontend/views/sales/details.ejs` | Customer info, dynamic order line table (add/edit/delete item rows with auto-subtotal), installment payment history & input modal, Preview & Print Receipt buttons. | [`screenshots/03-sales-detail.png`](screenshots/03-sales-detail.png) |
+| 4 | **PDF Receipt Preview** (`/nota-preview/:id`) | Generated via `PDFKit` | Portrait A4 invoice preview with store header, customer details, itemized breakdown, grand total, payment transfer details, and signature block. | [`screenshots/04-sales-receipt-pdf.png`](screenshots/04-sales-receipt-pdf.png) |
+| 5 | **Purchases List** (`/purchases`) | `frontend/views/purchases/index.ejs` & `_table.ejs` | Supplier Purchase Order list with AJAX search & pagination, Excel export, and supplier picker/quick-add modal. | [`screenshots/05-purchases-index.png`](screenshots/05-purchases-index.png) |
+| 6 | **Purchase Detail** (`/purchases/details/:id`) | `frontend/views/purchases/details.ejs` | Supplier info, purchase line items (automatically increments item stock), supplier payment recording, and purchase invoice preview. | [`screenshots/06-purchases-detail.png`](screenshots/06-purchases-detail.png) |
+| 7 | **Inventory Items** (`/items`) | `frontend/views/items/index.ejs`, `_table.ejs`, `details.ejs` | Egg inventory table (code, type, supplier, stock, buy price, sell price, unit), add-item modal, and detail edit/delete page. | [`screenshots/07-items-index.png`](screenshots/07-items-index.png) |
+| 8 | **Customers Directory** (`/customers`) | `frontend/views/customers/index.ejs`, `_table.ejs`, `details.ejs` | Wholesale/retail customer directory, AJAX search & pagination, add-customer modal with phone pattern validation. | [`screenshots/08-customers-index.png`](screenshots/08-customers-index.png) |
+| 9 | **Suppliers Directory** (`/suppliers`) | `frontend/views/suppliers/index.ejs`, `_table.ejs`, `details.ejs` | Egg farm/supplier directory with full CRUD and paginated search. | [`screenshots/09-suppliers-index.png`](screenshots/09-suppliers-index.png) |
+| 10 | **Admins Management** (`/admins`) | `frontend/views/admins/index.ejs`, `_table.ejs`, `details.ejs` | Cashier/admin account management with Superadmin protection (`A00000001`) and active admin password confirmation modal for sensitive changes. | [`screenshots/10-admins-index.png`](screenshots/10-admins-index.png) |
 
 ---
 
-## Catatan Desain Antarmuka (v1.x vs v2.x)
+## Inline Visual Gallery (`1920 x 1080`)
 
-- **v1.x (`uwais-telur-old`):** Mengandalkan template admin generik (**NiceAdmin Bootstrap 5**) dengan layout sidebar standar, tabel responsif berbasis partial EJS, dan interaksi modal jQuery/Select2. Cocok untuk validasi cepat kebutuhan bisnis pada tahap *Rapid Application Development (RAD)*.
-- **v2.x (`uwais-telur`):** Didesain ulang dari nol dengan *Design System* khusus **Modern Heritage v2.0** (palet hijau hutan `#365648` + krem hangat `#F7F4EB` + aksen emas `#CBA35C`, tipografi *Fraunces + Inter* dengan `tabular-nums` untuk angka Rupiah, mode Gelap/Terang, dan navigasi *keyboard-first* `Enter-Flow` untuk kasir).
+### 1. Admin Login (`/login`)
+![v1.1.0 Admin Login](screenshots/01-login.png)
+
+### 2. Sales List (`/`)
+![v1.1.0 Sales List](screenshots/02-sales-index.png)
+
+### 3. Sales Detail (`/details/:id`)
+![v1.1.0 Sales Detail](screenshots/03-sales-detail.png)
+
+### 4. PDF Receipt Preview (`/nota-preview/:id`)
+![v1.1.0 PDF Receipt Preview](screenshots/04-sales-receipt-pdf.png)
+
+### 5. Purchases List (`/purchases`)
+![v1.1.0 Purchases List](screenshots/05-purchases-index.png)
+
+### 6. Purchase Detail (`/purchases/details/:id`)
+![v1.1.0 Purchase Detail](screenshots/06-purchases-detail.png)
+
+### 7. Inventory Items (`/items`)
+![v1.1.0 Inventory Items](screenshots/07-items-index.png)
+
+### 8. Customers Directory (`/customers`)
+![v1.1.0 Customers Directory](screenshots/08-customers-index.png)
+
+### 9. Suppliers Directory (`/suppliers`)
+![v1.1.0 Suppliers Directory](screenshots/09-suppliers-index.png)
+
+### 10. Admins Management (`/admins`)
+![v1.1.0 Admins Management](screenshots/10-admins-index.png)
+
+---
+
+## Interface Design Notes (`v1.1.0` vs. `v2.0.0`)
+
+- **`v1.1.0` (`uwais-telur-old-pos`):** Relies on a generic admin template (**NiceAdmin Bootstrap 5**) with a standard sidebar layout, EJS partial-based responsive tables, and jQuery/Select2 modal interactions—well-suited for rapid requirement validation during *Rapid Application Development (RAD)*.
+- **`v2.0.0` (`uwais-telur`):** Redesigned from the ground up with the custom **Modern Heritage v2.0** design system (forest green `#365648`, warm cream `#F7F4EB`, gold accent `#CBA35C`, *Fraunces + Inter* typography with `tabular-nums` for aligned currency columns, Light/Dark mode, and keyboard-first `Enter-Flow` navigation for cashiers).
