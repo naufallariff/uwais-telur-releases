@@ -1,4 +1,4 @@
-﻿import {selectReleases,installer,safeURL} from './releases.mjs';
+import {selectReleases,installer,safeURL} from './releases.mjs';
 const $=id=>document.getElementById(id), root='https://api.github.com/repos/naufallariff/uwais-telur-releases/releases';
 let releases=[],page=1;
 const date=v=>new Date(v).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
