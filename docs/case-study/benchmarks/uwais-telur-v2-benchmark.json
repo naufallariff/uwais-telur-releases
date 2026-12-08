@@ -1,0 +1,211 @@
+{
+  "dataset": {
+    "auditLogs": 301,
+    "customers": 250,
+    "dbFileSizeKB": 200.0,
+    "expenses": 300,
+    "items": 50,
+    "payments": 1395,
+    "purchaseLineItems": 701,
+    "purchaseTransactions": 350,
+    "salesLineItems": 2425,
+    "salesTransactions": 1200,
+    "suppliers": 30
+  },
+  "environment": {
+    "cpuCores": 12,
+    "cpuModel": "Windows x64 (12 logical cores)",
+    "platform": "windows x86_64",
+    "rustVersion": "rustc 1.100.1 / cargo 1.100.1",
+    "sqliteEngine": "rusqlite 0.32 (bundled SQLite, WAL mode, 19 indexes)",
+    "xlsxEngine": "rust_xlsxwriter 0.84"
+  },
+  "releaseBinary": {
+    "buildProfile": "release (opt-level=3, lto=true, codegen-units=1, panic=abort, strip=true)",
+    "cargoTestSuite": {
+      "failed": 0,
+      "passed": 15,
+      "total": 15
+    },
+    "exeSizeBytes": 10144768,
+    "exeSizeMB": 9.67,
+    "releaseBinLinkSeconds": 101
+  },
+  "ipcSerialization": {
+    "get_dashboard_summary": {
+      "latency": {
+        "avgMs": 5.681,
+        "count": 25,
+        "maxMs": 6.852,
+        "minMs": 5.4,
+        "p50Ms": 5.553,
+        "p95Ms": 6.102,
+        "p99Ms": 6.852
+      },
+      "payloadBytes": 36078
+    },
+    "list_sales_page_25": {
+      "latency": {
+        "avgMs": 0.69,
+        "count": 25,
+        "maxMs": 0.743,
+        "minMs": 0.674,
+        "p50Ms": 0.683,
+        "p95Ms": 0.742,
+        "p99Ms": 0.743
+      },
+      "payloadBytes": 7002
+    }
+  },
+  "memoryMB": {
+    "peakWorkingSetRss": 13.26,
+    "privateCommit": 4.24,
+    "workingSetRss": 10.25
+  },
+  "operations": {
+    "backup_vacuum_into": {
+      "fileBytes": 1159168,
+      "latency": {
+        "avgMs": 10.726,
+        "count": 10,
+        "maxMs": 11.393,
+        "minMs": 9.867,
+        "p50Ms": 10.588,
+        "p95Ms": 11.393,
+        "p99Ms": 11.393
+      }
+    },
+    "export_xlsx_5_sheets": {
+      "fileBytes": 77624,
+      "latency": {
+        "avgMs": 28.053,
+        "count": 15,
+        "maxMs": 30.965,
+        "minMs": 26.168,
+        "p50Ms": 27.954,
+        "p95Ms": 30.965,
+        "p99Ms": 30.965
+      }
+    },
+    "receipt_escp_thermal80": {
+      "latency": {
+        "avgMs": 0.019,
+        "count": 25,
+        "maxMs": 0.024,
+        "minMs": 0.019,
+        "p50Ms": 0.019,
+        "p95Ms": 0.019,
+        "p99Ms": 0.024
+      },
+      "payloadBytes": 969
+    },
+    "receipt_escp_wartel4": {
+      "latency": {
+        "avgMs": 0.014,
+        "count": 25,
+        "maxMs": 0.015,
+        "minMs": 0.014,
+        "p50Ms": 0.014,
+        "p95Ms": 0.014,
+        "p99Ms": 0.015
+      },
+      "payloadBytes": 988
+    }
+  },
+  "profile": "release (opt-level=3, LTO=true)",
+  "project": "uwais-telur (v2.0.0 — Tauri v2 + Rust + React 19)",
+  "queries": {
+    "audit_logs_page_25": {
+      "avgMs": 0.074,
+      "count": 25,
+      "maxMs": 0.126,
+      "minMs": 0.071,
+      "p50Ms": 0.072,
+      "p95Ms": 0.076,
+      "p99Ms": 0.126
+    },
+    "customers_paginated_25": {
+      "avgMs": 0.131,
+      "count": 25,
+      "maxMs": 0.135,
+      "minMs": 0.128,
+      "p50Ms": 0.131,
+      "p95Ms": 0.134,
+      "p99Ms": 0.135
+    },
+    "dashboard_get_summary": {
+      "avgMs": 5.624,
+      "count": 25,
+      "maxMs": 6.482,
+      "minMs": 5.372,
+      "p50Ms": 5.544,
+      "p95Ms": 5.935,
+      "p99Ms": 6.482
+    },
+    "items_paginated_25": {
+      "avgMs": 0.158,
+      "count": 25,
+      "maxMs": 0.18,
+      "minMs": 0.153,
+      "p50Ms": 0.155,
+      "p95Ms": 0.171,
+      "p99Ms": 0.18
+    },
+    "purchases_list_page_25": {
+      "avgMs": 0.278,
+      "count": 25,
+      "maxMs": 0.331,
+      "minMs": 0.271,
+      "p50Ms": 0.276,
+      "p95Ms": 0.286,
+      "p99Ms": 0.331
+    },
+    "sales_detail_single": {
+      "avgMs": 0.109,
+      "count": 25,
+      "maxMs": 0.152,
+      "minMs": 0.105,
+      "p50Ms": 0.106,
+      "p95Ms": 0.117,
+      "p99Ms": 0.152
+    },
+    "sales_list_page_25": {
+      "avgMs": 0.686,
+      "count": 25,
+      "maxMs": 0.831,
+      "minMs": 0.662,
+      "p50Ms": 0.677,
+      "p95Ms": 0.739,
+      "p99Ms": 0.831
+    },
+    "sales_search_keyword_25": {
+      "avgMs": 3.178,
+      "count": 25,
+      "maxMs": 4.643,
+      "minMs": 3.012,
+      "p50Ms": 3.102,
+      "p95Ms": 3.354,
+      "p99Ms": 4.643
+    },
+    "sales_search_lunas_25": {
+      "avgMs": 0.781,
+      "count": 25,
+      "maxMs": 0.919,
+      "minMs": 0.747,
+      "p50Ms": 0.762,
+      "p95Ms": 0.88,
+      "p99Ms": 0.919
+    }
+  },
+  "startup": {
+    "dbOpenAndMigrationsMs": 121.701,
+    "ensureDefaultUsersBcryptMs": 221.944,
+    "seedDatasetWallMs": 34.746,
+    "seedServiceReportedMs": {
+      "dashboardQueryMs": 5,
+      "durationMs": 28,
+      "salesPageQueryMs": 0
+    }
+  },
+  "timestamp": "2026-12-08T12:37:59.408158400+00:00"
+}

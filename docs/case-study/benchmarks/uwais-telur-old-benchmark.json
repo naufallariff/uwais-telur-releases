@@ -1,0 +1,210 @@
+{
+  "timestamp": "2026-12-08T10:47:36.069Z",
+  "project": "uwais-telur-old (v1.1.0)",
+  "environment": {
+    "nodeVersion": "v26.14.0",
+    "platform": "win32 x64",
+    "cpuModel": "Windows x64 (12 logical cores)",
+    "cpuCores": 12
+  },
+  "dataset": {
+    "customers": 250,
+    "suppliers": 30,
+    "items": 50,
+    "salesTransactions": 1200,
+    "purchaseTransactions": 350
+  },
+  "startup": {
+    "seedDatasetMs": 490.89,
+    "appAndDbBootstrapMs": 1681.64
+  },
+  "queries": {
+    "sales_list_page_25": {
+      "count": 25,
+      "minMs": 12.96,
+      "avgMs": 13.62,
+      "p50Ms": 13.6,
+      "p95Ms": 14.15,
+      "p99Ms": 16.36,
+      "maxMs": 16.36
+    },
+    "sales_count_all": {
+      "count": 25,
+      "minMs": 1.29,
+      "avgMs": 1.66,
+      "p50Ms": 1.61,
+      "p95Ms": 2.05,
+      "p99Ms": 2.21,
+      "maxMs": 2.21
+    },
+    "sales_search_lunas_25": {
+      "count": 25,
+      "minMs": 14.67,
+      "avgMs": 17.26,
+      "p50Ms": 17.03,
+      "p95Ms": 19.21,
+      "p99Ms": 19.74,
+      "maxMs": 19.74
+    },
+    "sales_detail_single": {
+      "count": 25,
+      "minMs": 3.14,
+      "avgMs": 4.09,
+      "p50Ms": 4.15,
+      "p95Ms": 4.74,
+      "p99Ms": 5.29,
+      "maxMs": 5.29
+    },
+    "purchases_list_page_25": {
+      "count": 25,
+      "minMs": 1.45,
+      "avgMs": 2.05,
+      "p50Ms": 1.96,
+      "p95Ms": 2.72,
+      "p99Ms": 3.06,
+      "maxMs": 3.06
+    },
+    "items_paginated_25": {
+      "count": 25,
+      "minMs": 0.77,
+      "avgMs": 1.18,
+      "p50Ms": 1.14,
+      "p95Ms": 1.9,
+      "p99Ms": 1.96,
+      "maxMs": 1.96
+    }
+  },
+  "http": [
+    {
+      "endpoint": "/login",
+      "totalRequests": 100,
+      "concurrency": 10,
+      "errors": 0,
+      "elapsedMs": 382.72,
+      "rps": 261.29,
+      "avgBytes": 5283,
+      "latency": {
+        "count": 100,
+        "minMs": 18.36,
+        "avgMs": 37.49,
+        "p50Ms": 35.74,
+        "p95Ms": 49.48,
+        "p99Ms": 51.36,
+        "maxMs": 52.99
+      }
+    },
+    {
+      "endpoint": "/",
+      "totalRequests": 100,
+      "concurrency": 10,
+      "errors": 0,
+      "elapsedMs": 1814.79,
+      "rps": 55.1,
+      "avgBytes": 34344,
+      "latency": {
+        "count": 100,
+        "minMs": 73.34,
+        "avgMs": 177.39,
+        "p50Ms": 170.46,
+        "p95Ms": 239.58,
+        "p99Ms": 269.57,
+        "maxMs": 269.91
+      }
+    },
+    {
+      "endpoint": "/data?limit=25&page=1",
+      "totalRequests": 150,
+      "concurrency": 15,
+      "errors": 0,
+      "elapsedMs": 3957.4,
+      "rps": 37.9,
+      "avgBytes": 50675,
+      "latency": {
+        "count": 150,
+        "minMs": 347.27,
+        "avgMs": 394.7,
+        "p50Ms": 386.87,
+        "p95Ms": 449.14,
+        "p99Ms": 488.49,
+        "maxMs": 489.81
+      }
+    },
+    {
+      "endpoint": "/api",
+      "totalRequests": 60,
+      "concurrency": 10,
+      "errors": 0,
+      "elapsedMs": 8441.15,
+      "rps": 7.11,
+      "avgBytes": 246862,
+      "latency": {
+        "count": 60,
+        "minMs": 1268.66,
+        "avgMs": 1402.82,
+        "p50Ms": 1395.65,
+        "p95Ms": 1442.43,
+        "p99Ms": 1450.91,
+        "maxMs": 1450.91
+      }
+    },
+    {
+      "endpoint": "/details/SELL0001020525",
+      "totalRequests": 100,
+      "concurrency": 10,
+      "errors": 0,
+      "elapsedMs": 645.16,
+      "rps": 155,
+      "avgBytes": 42239,
+      "latency": {
+        "count": 100,
+        "minMs": 41.07,
+        "avgMs": 63.06,
+        "p50Ms": 60.07,
+        "p95Ms": 91.28,
+        "p99Ms": 94.27,
+        "maxMs": 95.87
+      }
+    },
+    {
+      "endpoint": "/backup",
+      "totalRequests": 15,
+      "concurrency": 3,
+      "errors": 0,
+      "elapsedMs": 3002.63,
+      "rps": 5,
+      "avgBytes": 124885,
+      "latency": {
+        "count": 15,
+        "minMs": 555.28,
+        "avgMs": 600.18,
+        "p50Ms": 576.64,
+        "p95Ms": 716.78,
+        "p99Ms": 716.78,
+        "maxMs": 716.78
+      }
+    },
+    {
+      "endpoint": "/nota-preview/SELL0001020525",
+      "totalRequests": 20,
+      "concurrency": 5,
+      "errors": 0,
+      "elapsedMs": 147.97,
+      "rps": 135.16,
+      "avgBytes": 20002,
+      "latency": {
+        "count": 20,
+        "minMs": 9.3,
+        "avgMs": 36.26,
+        "p50Ms": 14.32,
+        "p95Ms": 106.39,
+        "p99Ms": 107.65,
+        "maxMs": 107.65
+      }
+    }
+  ],
+  "memoryMB": {
+    "rss": 405.59,
+    "heapUsed": 247.24,
+    "heapTotal": 308.57
+  }
+}

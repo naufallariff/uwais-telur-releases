@@ -37,6 +37,15 @@ node --check site/app.mjs
 
 Untuk rollback halaman, revert commit terkait dan push ke `main`. Installer serta metadata updater tetap dikelola melalui Releases. Jangan unggah memori internal, database, kredensial, atau ringkasan pengembangan privat ke repo publik ini.
 
+## Studi Kasus Arsitektur, Benchmark & Perbedaan UI (`v1.1.0` vs `v2.0.0`)
+
+Dokumentasi lengkap evolusi arsitektur dari prototipe web (`v1.1.0`: Node.js + Express + EJS + SQLite) ke aplikasi desktop offline-first (`v2.0.0`: Tauri v2 + Rust + React 19 + SQLite WAL):
+
+- [Perbandingan Head-to-Head (`v1.1.0` vs `v2.0.0`)](docs/case-study/COMPARISON_V1_VS_V2.md) — Arsitektur, fitur, benchmark startup/kueri/memori, dan perbandingan visual Before vs After.
+- [Laporan Performa `v1.1.0`](docs/case-study/PERFORMANCE_REPORT.md) — Hasil benchmark SQLite, SSR EJS, API, ekspor Excel, dan PDF nota pada versi web awal.
+- [UI Showcase `v2.0.0`](docs/case-study/UI_SHOWCASE_V2.md) — 11 screenshot `1920 x 1080` (*Modern Heritage v2.0* Light & Dark mode) beserta rincian modul.
+- [UI Showcase `v1.1.0`](docs/case-study/UI_SHOWCASE.md) — 10 screenshot `1920 x 1080` (*NiceAdmin Bootstrap 5*) versi web awal.
+
 ## Pembuat
 
 Dibuat oleh [naufallariff](https://github.com/naufallariff). Kontak: [naufalarif09@gmail.com](mailto:naufalarif09@gmail.com).
