@@ -1,25 +1,46 @@
-# Uwais Telur — Official Releases
+﻿# Uwais Telur — Pusat Unduhan POS
 
-Official Windows installer and signed auto-update distribution repository for **Uwais Telur POS & UMKM ERP**.
+Distribusi installer Windows dan halaman unduhan resmi **Uwais Telur POS & UMKM ERP**.
 
-## First-Time Installation (Windows 10 / 11)
-1. Open the **[Releases](https://github.com/naufallariff/uwais-telur-releases/releases)** page.
-2. Download the latest `.exe` installer from the newest release.
-3. Run the installer and follow the setup wizard.
-4. On first launch, the local SQLite database is initialized automatically.
+- [Unduh aplikasi POS](https://naufallariff.github.io/uwais-telur-releases/)
+- [Website Uwais Telur](https://uwais-telur-website.pages.dev/)
+- [Semua rilis dan catatan pembaruan](https://github.com/naufallariff/uwais-telur-releases/releases)
 
-## Automatic Updates
-Subsequent updates are delivered automatically inside the desktop application (**Settings → Application Updates**) with digital signature verification.
+## Instalasi dan pembaruan
 
-## License
-Distributed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+1. Buka halaman unduhan dan ambil installer `.exe` untuk Windows 10 / 11 x64.
+2. Jalankan installer dan ikuti setup.
+3. Buka Uwais Telur dari menu Start. Database lokal disiapkan pada penggunaan pertama.
 
-## Pusat unduhan
+Cadangkan database sebelum memperbarui. Jika tersedia pada versi terpasang, periksa pembaruan melalui **Pengaturan → Pembaruan Aplikasi**. Internet diperlukan untuk mengunduh installer dan pembaruan.
 
-Landing page: https://naufallariff.github.io/uwais-telur-releases/
+## Halaman unduhan
 
-Source halaman ada di `site/`. GitHub Actions menerbitkan folder itu ke GitHub Pages setelah push ke main. Installer tetap di GitHub Releases, bukan di Git. Halaman membaca API rilis publik (30 per halaman), mengecualikan draft/prerelease, dan menyediakan tautan langsung GitHub bila API gagal atau mencapai rate limit. Catatan rilis ditampilkan sebagai teks aman; format Markdown lengkap dapat dibaca di detail GitHub.
+Halaman menyediakan panduan singkat, pencarian riwayat versi, tema terang/gelap, dan kontak pembuat. Data mengikuti GitHub Releases publik: draft dan prerelease tidak ditampilkan. Jika API gagal atau mencapai rate limit, gunakan tautan langsung ke Releases. Catatan pembaruan ditampilkan sebagai teks; format lengkap tersedia di detail rilis GitHub.
 
-Publikasikan versi dan catatan pembaruan melalui GitHub Releases agar halaman otomatis mengikuti. Jangan unggah memori internal, database, kredensial, atau ringkasan pengembangan privat ke repo publik ini.
+| Lokasi | Isi |
+| --- | --- |
+| `site/` | HTML, CSS, dan JavaScript halaman |
+| `site/assets/` | Logo dan font yang dipublikasikan beserta lisensi font |
+| `assets/` | Aset sumber lokal; diabaikan Git |
+| `tests/` | Pemeriksaan halaman dan pemilihan rilis |
+| `.github/workflows/pages.yml` | Pengujian dan deployment GitHub Pages |
 
-Pemeriksaan lokal: `node --test tests/releases.test.mjs` dan `node --check site/app.mjs`. Tidak membutuhkan instalasi dependency. Rollback halaman: revert commit halaman dan push main; installer/updater tetap dikelola lewat Releases.
+GitHub Actions menerbitkan hanya folder `site/` setelah perubahan terkait di-push ke `main`. Installer tetap berada di GitHub Releases. Publikasikan versi dan catatan pembaruan melalui Releases agar halaman mengikuti secara otomatis.
+
+Pemeriksaan lokal, tanpa instalasi dependency:
+
+```sh
+node --test tests/*.test.mjs
+node --check site/app.mjs
+```
+
+Untuk rollback halaman, revert commit terkait dan push ke `main`. Installer serta metadata updater tetap dikelola melalui Releases. Jangan unggah memori internal, database, kredensial, atau ringkasan pengembangan privat ke repo publik ini.
+
+## Pembuat
+
+Dibuat oleh [naufallariff](https://github.com/naufallariff). Kontak: [naufalarif09@gmail.com](mailto:naufalarif09@gmail.com).
+
+## Lisensi
+
+[Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). Lihat [LICENCE](LICENCE); lisensi font disertakan di `site/assets/fonts/`.
